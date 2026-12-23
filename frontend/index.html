@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContractIQ — Legal Document Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d34'/%3E%3Cpath d='M9 7h9l5 5v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z' fill='none' stroke='%23c9a15a' stroke-width='2'/%3E%3Cpath d='M12 16h8M12 20h6M18 7v5h5' fill='none' stroke='%23f6f3ec' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="header-content">
+                <a href="#" class="logo" id="brandHome" aria-label="ContractIQ Home">
+                    <span class="logo-mark">
+                        <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+                            <path d="M6 3.5h10.5L22 9v14.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M16.5 3.5V9H22" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M9.2 14.5h8.6M9.2 18.5h5.8" fill="none" stroke="#c9a15a" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="logo-wordmark">Contract<em>IQ</em></span>
+                    <span class="logo-tag">Counsel AI</span>
+                </a>
+
+                <nav class="nav-menu" aria-label="Primary navigation">
+                    <a href="#" class="nav-link active" data-page="upload">
+                        <i class="fas fa-compass"></i> Analyze
+                    </a>
+                    <a href="#" class="nav-link" data-page="about">
+                        <i class="fas fa-book-open"></i> About
+                    </a>
+                    <a href="#" class="nav-link" data-page="docs">
+                        <i class="fas fa-code"></i> API Docs
+                    </a>
+                </nav>
+
+                <div class="header-status" id="serverStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking engine…</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Upload Section -->
+        <section id="upload-section" class="section active">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Column: Editorial Headline -->
+                    <div class="hero-copy">
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            Multi-Format Contract Intelligence
+                        </div>
+                        <h1 class="hero-title">
+                            Read every clause.<br>
+                            Surface every <em>risk</em>.
+                        </h1>
+                        <p class="hero-subtitle">
+                            Upload legal agreements, spreadsheets, or bundled archives. ContractIQ extracts <strong>41 CUAD clause types</strong>, scores exposure, and opens an instant citation-backed counsel chat.
+                        </p>
+
+                        <div class="hero-metrics">
+                            <div class="metric-item">
+                                <span class="metric-num">41</span>
+                                <span class="metric-lbl">Clause Types</span>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric-item">
+                                <span class="metric-num">6</span>
+                                <span class="metric-lbl">File Formats</span>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric-item">
+                                <span class="metric-num">&lt;30s</span>
+                                <span class="metric-lbl">Local Analysis</span>
+                            </div>
+                        </div>
+
+                        <div class="trust-strip">
+                            <span><i class="fas fa-lock"></i> Local PyTorch inference</span>
+                            <span><i class="fas fa-file-excel"></i> 4-sheet Excel export</span>
+                            <span><i class="fas fa-quote-right"></i> Citation-backed RAG</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Upload Atelier Card -->
+                    <div class="upload-card">
+                        <div class="upload-card-head">
+                            <div>
+                                <h2>Analyze a Document</h2>
+                                <p class="upload-description">Drop a contract or archive bundle below</p>
+                            </div>
+                            <span class="limit-pill">Max 25 MB</span>
+                        </div>
+
+                        <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Upload contract file">
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.xlsx,.xls,.zip" hidden>
+                            <div class="upload-content">
+                                <div class="upload-emblem">
+                                    <i class="fas fa-arrow-up-from-bracket"></i>
+                                </div>
+                                <p class="upload-text">Drag &amp; drop your document here</p>
+                                <p class="upload-subtext">or select a file from your computer</p>
+                                <button type="button" class="btn btn-primary" id="browseBtn">
+                                    <i class="fas fa-folder-open"></i> Browse Files
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="format-strip" aria-label="Supported file formats">
+                            <span class="format-chip chip-pdf"><i class="fas fa-file-pdf"></i> PDF</span>
+                            <span class="format-chip chip-word"><i class="fas fa-file-word"></i> DOCX</span>
+                            <span class="format-chip chip-word"><i class="fas fa-file-word"></i> DOC</span>
+                            <span class="format-chip chip-excel"><i class="fas fa-file-excel"></i> XLSX</span>
+                            <span class="format-chip chip-excel"><i class="fas fa-file-excel"></i> XLS</span>
+                            <span class="format-chip chip-zip"><i class="fas fa-file-zipper"></i> ZIP</span>
+                        </div>
+
+                        <p class="upload-footnote">
+                            <i class="fas fa-circle-info"></i>
+                            ZIP archives automatically extract and analyze all supported files inside (up to 25 files).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Capability Highlights -->
+                <div class="capability-row">
+                    <div class="capability-card">
+                        <span class="cap-index">01</span>
+                        <h3>Multi-Format Ingestion</h3>
+                        <p>Seamlessly parses PDFs, Word paragraphs &amp; tables, multi-sheet Excel schedules, and bundled ZIP deal rooms.</p>
+                    </div>
+                    <div class="capability-card">
+                        <span class="cap-index">02</span>
+                        <h3>Precision Risk Engine</h3>
+                        <p>Fine-tuned TinyRoBERTa-SQuAD2 detects liability caps, termination traps, IP grabs, and missing critical protections.</p>
+                    </div>
+                    <div class="capability-card">
+                        <span class="cap-index">03</span>
+                        <h3>Interactive Counsel Chat</h3>
+                        <p>Ask follow-up questions in plain English using ChromaDB vector retrieval with exact clause citations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processing Section -->
+        <section id="processing-section" class="section">
+            <div class="container">
+                <div class="processing-card">
+                    <div class="processing-top">
+                        <div class="processing-spinner-wrap">
+                            <div class="orbital-ring"></div>
+                            <div class="processing-core">
+                                <i class="fas fa-scale-balanced"></i>
+                            </div>
+                        </div>
+                        <div class="processing-heading">
+                            <div class="processing-badges">
+                                <span class="format-badge" id="processingFileType">PDF</span>
+                                <span id="processingStatus" class="status-badge status-processing">Processing</span>
+                            </div>
+                            <h2>Reviewing Your Document</h2>
+                            <p class="processing-subtitle">Extracting text, analyzing 41 clause categories, and scoring risk exposure…</p>
+                        </div>
+                        <div class="elapsed-box">
+                            <span class="elapsed-label">Elapsed</span>
+                            <span class="elapsed-time" id="processingTimer">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-steps">
+                            <div class="step active" id="step1">
+                                <div class="step-icon"><i class="fas fa-upload"></i></div>
+                                <span>Uploading</span>
+                            </div>
+                            <div class="step" id="step2">
+                                <div class="step-icon"><i class="fas fa-file-lines"></i></div>
+                                <span>Parsing</span>
+                            </div>
+                            <div class="step" id="step3">
+                                <div class="step-icon"><i class="fas fa-magnifying-glass"></i></div>
+                                <span>Clauses</span>
+                            </div>
+                            <div class="step" id="step4">
+                                <div class="step-icon"><i class="fas fa-chart-simple"></i></div>
+                                <span>Risk Score</span>
+                            </div>
+                            <div class="step" id="step5">
+                                <div class="step-icon"><i class="fas fa-check"></i></div>
+                                <span>Ready</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="processing-meta">
+                        <div class="meta-cell">
+                            <span class="meta-label">Document</span>
+                            <strong id="processingFileName">contract.pdf</strong>
+                        </div>
+                        <div class="meta-cell">
+                            <span class="meta-label" id="processingUnitsLabel">Pages / Units</span>
+                            <strong id="processingPages">—</strong>
+                        </div>
+                        <div class="meta-cell">
+                            <span class="meta-label">Pipeline</span>
+                            <strong>FP32 TinyRoBERTa + ChromaDB</strong>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Legal Insight -->
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="fact-content">
+                            <span class="fact-kicker" id="factTitle">Counsel Brief</span>
+                            <p id="factText">Loading contract insight…</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section">
+            <div class="container-fluid">
+                <!-- Executive Header -->
+                <div class="dashboard-header">
+                    <div class="dashboard-title">
+                        <div class="report-eyebrow">
+                            <span class="format-badge" id="dashboardFileType">PDF</span>
+                            <span class="report-meta" id="dashboardMeta">—</span>
+                        </div>
+                        <h2>Contract Analysis Report</h2>
+                        <p class="document-name" id="dashboardFileName">contract.pdf</p>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button type="button" class="btn btn-outline" id="exportBtn">
+                            <i class="fas fa-file-excel"></i> Export Workbook
+                        </button>
+                        <button type="button" class="btn btn-primary" id="newAnalysisBtn">
+                            <i class="fas fa-plus"></i> New Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Risk Overview Bento -->
+                <div class="risk-overview">
+                    <div class="risk-card risk-card-main">
+                        <div class="risk-main-layout">
+                            <div class="risk-gauge" id="riskGauge">
+                                <svg viewBox="0 0 200 120" class="gauge-svg">
+                                    <path class="gauge-background" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#ece7dc" stroke-width="16"/>
+                                    <path class="gauge-fill" id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e7e4a" stroke-width="16" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                                </svg>
+                                <div class="gauge-value">
+                                    <span class="gauge-score" id="overallScore">0</span>
+                                    <span class="gauge-label" id="overallRiskLevel">LOW</span>
+                                </div>
+                            </div>
+                            <div class="risk-main-summary">
+                                <h3>Overall Exposure</h3>
+                                <p class="risk-summary-text" id="riskSummaryText">Weighted risk across all detected CUAD clause categories.</p>
+                                <div class="distribution-bar" id="distributionBar" aria-label="Clause risk distribution">
+                                    <span class="dist-seg dist-high" id="distHigh" style="width: 0%"></span>
+                                    <span class="dist-seg dist-medium" id="distMedium" style="width: 0%"></span>
+                                    <span class="dist-seg dist-low" id="distLow" style="width: 0%"></span>
+                                </div>
+                                <div class="dist-legend">
+                                    <span><i class="dot dot-high"></i> High</span>
+                                    <span><i class="dot dot-medium"></i> Medium</span>
+                                    <span><i class="dot dot-low"></i> Low</span>
+                                    <span class="found-pill" id="foundCountPill">0 / 41 detected</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-card kpi-card kpi-high">
+                        <span class="kpi-label">High Risk</span>
+                        <div class="kpi-bottom">
+                            <span class="stat-value" id="highRiskCount">0</span>
+                            <span class="stat-icon stat-high"><i class="fas fa-triangle-exclamation"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="risk-card kpi-card kpi-medium">
+                        <span class="kpi-label">Medium Risk</span>
+                        <div class="kpi-bottom">
+                            <span class="stat-value" id="mediumRiskCount">0</span>
+                            <span class="stat-icon stat-medium"><i class="fas fa-circle-exclamation"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="risk-card kpi-card kpi-low">
+                        <span class="kpi-label">Low Risk</span>
+                        <div class="kpi-bottom">
+                            <span class="stat-value" id="lowRiskCount">0</span>
+                            <span class="stat-icon stat-low"><i class="fas fa-circle-check"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="risk-card kpi-card kpi-missing">
+                        <span class="kpi-label">Missing Critical</span>
+                        <div class="kpi-bottom">
+                            <span class="stat-value" id="missingCriticalCount">0</span>
+                            <span class="stat-icon stat-missing"><i class="fas fa-shield-halved"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Workspace -->
+                <div class="dashboard-grid">
+                    <!-- Clauses Panel -->
+                    <div class="dashboard-panel clauses-panel">
+                        <div class="panel-header">
+                            <div class="panel-title-group">
+                                <h3><i class="fas fa-list-check"></i> Extracted Clauses</h3>
+                                <div class="search-wrap">
+                                    <i class="fas fa-magnifying-glass"></i>
+                                    <input type="text" id="clauseSearch" class="clause-search" placeholder="Search clause or text…">
+                                </div>
+                            </div>
+                            <div class="panel-filters" id="filterBar">
+                                <button type="button" class="filter-btn active" data-filter="all">All <span class="filter-count" id="countAll">0</span></button>
+                                <button type="button" class="filter-btn" data-filter="high">High <span class="filter-count" id="countHigh">0</span></button>
+                                <button type="button" class="filter-btn" data-filter="medium">Medium <span class="filter-count" id="countMedium">0</span></button>
+                                <button type="button" class="filter-btn" data-filter="low">Low <span class="filter-count" id="countLow">0</span></button>
+                                <button type="button" class="filter-btn" data-filter="missing">Missing <span class="filter-count" id="countMissing">0</span></button>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="clauses-list" id="clausesList"></div>
+                            <div class="empty-filter-state" id="emptyFilterState" hidden>
+                                <i class="fas fa-magnifying-glass"></i>
+                                <p>No clauses match your current filter or search query.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Panel -->
+                    <div class="dashboard-panel chat-panel">
+                        <div class="panel-header chat-panel-header">
+                            <div class="chat-title-row">
+                                <span class="chat-emblem"><i class="fas fa-scale-balanced"></i></span>
+                                <div>
+                                    <h3>Counsel Assistant</h3>
+                                    <span class="chat-subtitle">RAG-grounded Q&amp;A with source citations</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-icon" id="clearChatBtn" title="Clear conversation">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <div class="panel-content chat-content">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-welcome">
+                                    <div class="welcome-seal">
+                                        <i class="fas fa-comment-dots"></i>
+                                    </div>
+                                    <h4>Ask about this document</h4>
+                                    <p>Query specific obligations, liability limits, renewal traps, or governing law directly.</p>
+                                    <div class="suggested-questions">
+                                        <button type="button" class="suggested-btn">What is the termination notice period? <i class="fas fa-arrow-right"></i></button>
+                                        <button type="button" class="suggested-btn">Summarize the high-risk clauses. <i class="fas fa-arrow-right"></i></button>
+                                        <button type="button" class="suggested-btn">Is there a liability cap or indemnity? <i class="fas fa-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-container">
+                                <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question about this contract…">
+                                <button type="button" class="btn-send" id="sendBtn" title="Send message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- About Modal -->
+    <div class="modal-backdrop" id="aboutModal" hidden aria-modal="true" role="dialog" aria-labelledby="aboutTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="aboutTitle">About ContractIQ</h3>
+                <button type="button" class="btn-icon" id="closeAboutBtn" aria-label="Close modal">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>ContractIQ is an end-to-end AI contract intelligence workbench built on a fine-tuned <strong>TinyRoBERTa-SQuAD2</strong> model trained on the CUAD legal dataset, paired with ChromaDB vector search and Gemini RAG.</p>
+                <div class="modal-grid">
+                    <div class="modal-tile">
+                        <strong>Supported Inputs</strong>
+                        <span>PDF, DOCX, DOC, XLSX, XLS, and ZIP archives (up to 25 MB / 25 files per ZIP).</span>
+                    </div>
+                    <div class="modal-tile">
+                        <strong>41 Clause Categories</strong>
+                        <span>Dates, Parties, Governing Law, Indemnity, Liability Caps, IP, Non-Compete, Renewal, and more.</span>
+                    </div>
+                    <div class="modal-tile">
+                        <strong>Risk Scoring</strong>
+                        <span>Combines clause severity heuristics, importance weights, and missing-critical checks (0–100).</span>
+                    </div>
+                    <div class="modal-tile">
+                        <strong>4-Sheet Export</strong>
+                        <span>One-click Excel workbook: Overview, All Clauses, High-Risk Clauses, and Missing Critical.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="footer-inner">
+                <span>&copy; 2026 ContractIQ — Legal Document Intelligence</span>
+                <span class="footer-formats">PDF &middot; DOCX &middot; DOC &middot; XLSX &middot; XLS &middot; ZIP</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/facts.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# ===============================
+# Python / Virtual Environments
+# ===============================
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# ===============================
+# Python Packaging
+# ===============================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===============================
+# Logs
+# ===============================
+*.log
+logs/
+backend/logs/
+
+# ===============================
+# Data & Runtime Artifacts
+# ===============================
+backend/data/
+backend/data/**
+
+*.sqlite
+*.sqlite3
+
+# ===============================
+# ML / AI Artifacts
+# ===============================
+# Block ALL models unless explicitly allowed via Git LFS
+*.pt
+*.bin
+*.onnx
+checkpoint-*/
+
+# Keep local model weights out of Git history (store externally or via Git LFS)
+checkpoint-4089/
+
+# ===============================
+# ChromaDB
+# ===============================
+.chroma/
+chromadb/
+
+# ===============================
+# Jupyter / Experiments
+# ===============================
+.ipynb_checkpoints/
+notebooks/
+
+# ===============================
+# OS / Editor
+# ===============================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ===============================
+# Docker
+# ===============================
+*.tar
+docker-compose.override.yml
+
+# ===============================
+# Temporary / Cache
+# ===============================
+.cache/
+tmp/
+
+# ===============================
+# Secrets
+# ===============================
+backend/.env
+personal access token passwords.txt
